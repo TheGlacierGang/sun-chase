@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Sun Chase</title>
+<meta name="theme-color" content="#124166">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sun Chase">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/barlow-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Barlow'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/barlow-700.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 900; font-style: normal; font-display: block; src: url(fonts/barlow-900.woff2) format('woff2'); }
+
+:root {
+  --yellow: #FFD60A;
+  --blue: #13466E;   /* outlines, borders */
+  --deep: #124166;   /* backgrounds, shadows */
+  --ink: #0B2A44;    /* text on yellow (dark blue, never white) */
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--deep); }
+body {
+  font-family: 'Barlow', system-ui, sans-serif; font-weight: 700;
+  color: var(--yellow);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  touch-action: manipulation; overscroll-behavior: none;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 10px; min-height: 100%;
+}
+.panel {
+  flex: 1 1 0; display: flex; flex-direction: column; gap: 8px;
+  background: var(--deep);
+  border: 5px solid var(--blue); border-radius: 22px;
+  box-shadow: inset 0 0 0 3px #0E3655, 0 6px 0 #0B2A44;
+  padding: 12px 14px 14px;
+  min-height: 0;
+}
+h2 {
+  margin: 0; font-weight: 900; font-size: clamp(22px, 6.5vw, 34px);
+  letter-spacing: .06em; text-transform: uppercase; line-height: 1;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.tag {
+  font-weight: 900; font-size: .55em; letter-spacing: .1em;
+  padding: 4px 10px; border-radius: 999px; border: 3px solid var(--yellow);
+}
+.tag.on { background: var(--yellow); color: var(--ink); }
+
+/* Game-show scoreboard digits */
+.digits {
+  font-weight: 900; line-height: .95; text-align: center;
+  font-variant-numeric: tabular-nums; letter-spacing: .01em;
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--blue); paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--blue), 0 7px 0 #0B2A44;
+  white-space: nowrap;
+}
+.sun-digits { font-size: clamp(64px, 22vw, 150px); margin: auto 0; }
+.money { font-size: clamp(60px, 19vw, 140px); }
+.sub {
+  text-align: center; font-weight: 700; font-size: clamp(18px, 5.2vw, 28px);
+  letter-spacing: .03em; text-transform: uppercase;
+}
+.sub b { font-weight: 900; }
+.small { font-size: clamp(14px, 4vw, 20px); opacity: .9; }
+
+button {
+  font-family: inherit; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
+  border-radius: 18px; cursor: pointer; touch-action: manipulation;
+  transition: transform .06s;
+}
+button:active { transform: translateY(3px); }
+.big {
+  width: 100%; min-height: 96px; font-size: clamp(26px, 8vw, 40px);
+  background: var(--blue); color: var(--yellow);
+  border: 5px solid var(--yellow);
+  box-shadow: 0 6px 0 #0B2A44;
+}
+.big.on { background: var(--yellow); color: var(--ink); border-color: var(--blue); }
+.big:disabled { background: var(--deep); border: 5px dashed var(--yellow); color: var(--yellow); box-shadow: none; }
+.row { display: flex; gap: 10px; }
+.row .big { flex: 1; }
+.add {
+  flex: 0 0 34%; min-height: 96px; font-size: clamp(26px, 7.5vw, 38px);
+  background: var(--deep); color: var(--yellow);
+  border: 5px solid var(--yellow); box-shadow: 0 6px 0 #0B2A44;
+}
+
+.empty {
+  display: none; text-align: center; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(22px, 6.5vw, 32px); letter-spacing: .06em;
+  background: var(--yellow); color: var(--ink); border-radius: 12px; padding: 8px;
+  border: 4px solid var(--blue);
+}
+.broke .empty { display: block; }
+
+.bar { display: flex; gap: 10px; }
+.bar button {
+  flex: 1; min-height: 72px; font-size: clamp(20px, 6vw, 28px);
+  background: var(--deep); color: var(--yellow);
+  border: 4px solid var(--blue); box-shadow: 0 5px 0 #0B2A44;
+}
+.bar button:disabled { color: #8A7A2A; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); background: var(--yellow); color: var(--ink);
+  font-weight: 900; text-transform: uppercase; font-size: 20px; letter-spacing: .04em;
+  padding: 10px 18px; border-radius: 12px; border: 4px solid var(--blue);
+  opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+.modal {
+  position: fixed; inset: 0; background: rgba(11, 42, 68, .92);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal.show { display: flex; }
+.modal .box {
+  width: 100%; max-width: 440px; background: var(--deep);
+  border: 6px solid var(--yellow); border-radius: 24px; padding: 22px;
+  display: flex; flex-direction: column; gap: 14px; text-align: center;
+}
+.modal h3 { margin: 0; font-weight: 900; font-size: 40px; text-transform: uppercase; }
+.modal p { margin: 0; font-size: 20px; }
+.modal .yes { background: var(--yellow); color: var(--ink); border: 5px solid var(--blue); }
+
+@media (min-aspect-ratio: 1/1) {
+  body { flex-direction: row; flex-wrap: wrap; }
+  .panel { flex: 1 1 45%; }
+  .bar { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<section class="panel" id="sunPanel">
+  <h2>Sun Time <span class="tag" id="sunTag">OFF</span></h2>
+  <div class="digits sun-digits" id="sunTime">0:00:00</div>
+  <button class="big" id="sunBtn">Sun visible</button>
+</section>
+
+<section class="panel" id="budgetPanel">
+  <h2>Budget <span class="tag" id="heliTag">GROUNDED</span></h2>
+  <div class="digits money" id="money">$1,000</div>
+  <div class="sub"><b id="minsLeft">60</b> min of flying left</div>
+  <div class="sub small">Flown <span id="flown">0:00:00</span> &middot; $1,000/hr</div>
+  <div class="empty">$0 &mdash; Budget empty</div>
+  <div class="row">
+    <button class="big" id="heliBtn">Start flying</button>
+    <button class="add" id="addBtn">+$250</button>
+  </div>
+</section>
+
+<div class="bar">
+  <button id="undoBtn">Undo</button>
+  <button id="resetBtn">Reset</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h3>Are you sure?</h3>
+    <p>This clears sun time and puts the budget back to $1,000.</p>
+    <button class="big yes" id="yesReset">Yes, reset</button>
+    <button class="big" id="noReset">Cancel</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEY = 'sunchase.v1';
+  const START_BUDGET = 1000;      // dollars
+  const RATE = 1000 / 3600000;    // dollars per millisecond ($1,000 / hour)
+  const MAX_UNDO = 50;
+
+  const fresh = () => ({
+    sun:  { on: false, since: 0, acc: 0 },   // acc = ms banked from finished "on" stretches
+    heli: { on: false, since: 0, acc: 0 },
+    added: 0,                                // dollars added with +$250
+  });
+
+  let state, history;
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY));
+      state = raw && raw.state ? raw.state : fresh();
+      history = raw && Array.isArray(raw.history) ? raw.history : [];
+    } catch (e) { state = fresh(); history = []; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ state, history })); } catch (e) {}
+  }
+
+  const elapsed = (t, now) => t.acc + (t.on ? Math.max(0, now - t.since) : 0);
+  const totalBudget = () => START_BUDGET + state.added;
+  const maxFlightMs = () => totalBudget() / RATE;
+  const remaining = now => Math.max(0, totalBudget() - elapsed(state.heli, now) * RATE);
+
+  // Record a tap: snapshot the state before it, so Undo can put it back.
+  function commit(label, change) {
+    history.push({ label, state: JSON.parse(JSON.stringify(state)) });
+    if (history.length > MAX_UNDO) history.shift();
+    change();
+    save();
+    render();
+  }
+
+  function toggle(t, now) {
+    if (t.on) { t.acc += Math.max(0, now - t.since); t.on = false; }
+    else { t.on = true; t.since = now; }
+  }
+
+  // When money runs out, stop the helicopter timer exactly at $0.
+  function checkBroke(now) {
+    if (state.heli.on && remaining(now) <= 0) {
+      state.heli.on = false;
+      state.heli.acc = maxFlightMs();
+      save();
+    }
+  }
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  function hms(ms) {
+    const s = Math.floor(ms / 1000);
+    return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+  }
+  function dollars(d) {
+    const cents = Math.floor(d * 100 + 1e-6);
+    const whole = Math.floor(cents / 100);
+    return '$' + whole.toLocaleString('en-US') + '.' + pad(cents % 100);
+  }
+
+  function render() {
+    const now = Date.now();
+    checkBroke(now);
+    const sunMs = elapsed(state.sun, now);
+    const left = remaining(now);
+    const broke = left <= 0;
+
+    $('sunTime').textContent = hms(sunMs);
+    $('sunBtn').classList.toggle('on', state.sun.on);
+    $('sunBtn').textContent = state.sun.on ? 'In sun \u2014 tap to stop' : 'Sun visible';
+    $('sunTag').textContent = state.sun.on ? 'ON' : 'OFF';
+    $('sunTag').classList.toggle('on', state.sun.on);
+
+    $('money').textContent = dollars(left);
+    $('minsLeft').textContent = Math.floor(left / 1000 * 60);
+    $('flown').textContent = hms(elapsed(state.heli, now));
+    $('heliBtn').classList.toggle('on', state.heli.on);
+    $('heliBtn').textContent = broke ? 'Out of money' : state.heli.on ? 'Flying \u2014 tap to land' : 'Start flying';
+    $('heliBtn').disabled = broke && !state.heli.on;
+    $('heliTag').textContent = state.heli.on ? 'FLYING' : 'GROUNDED';
+    $('heliTag').classList.toggle('on', state.heli.on);
+    $('budgetPanel').classList.toggle('broke', broke);
+
+    $('undoBtn').disabled = history.length === 0;
+    $('undoBtn').textContent = history.length ? 'Undo ' + history[history.length - 1].label : 'Undo';
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+  }
+
+  $('sunBtn').addEventListener('click', () => {
+    const now = Date.now();
+    commit(state.sun.on ? 'sun off' : 'sun on', () => toggle(state.sun, now));
+  });
+  $('heliBtn').addEventListener('click', () => {
+    const now = Date.now();
+    checkBroke(now);
+    if (!state.heli.on && remaining(now) <= 0) return;
+    commit(state.heli.on ? 'landing' : 'takeoff', () => toggle(state.heli, now));
+  });
+  $('addBtn').addEventListener('click', () => {
+    const now = Date.now();
+    commit('+$250', () => {
+      // If we had run dry, the banked flight time already equals the old max; adding money just raises the max.
+      checkBroke(now);
+      state.added += 250;
+    });
+    toast('+$250 added');
+  });
+  $('undoBtn').addEventListener('click', () => {
+    const last = history.pop();
+    if (!last) return;
+    state = last.state;
+    save(); render();
+    toast('Undid ' + last.label);
+  });
+  $('resetBtn').addEventListener('click', () => $('modal').classList.add('show'));
+  $('noReset').addEventListener('click', () => $('modal').classList.remove('show'));
+  $('yesReset').addEventListener('click', () => {
+    $('modal').classList.remove('show');
+    commit('reset', () => { state = fresh(); });
+    toast('Reset \u2014 Undo brings it back');
+  });
+
+  // Keep the screen awake where the phone allows it.
+  let lock = null;
+  async function wake() {
+    try {
+      if ('wakeLock' in navigator && document.visibilityState === 'visible' && !lock) {
+        lock = await navigator.wakeLock.request('screen');
+        lock.addEventListener('release', () => { lock = null; });
+      }
+    } catch (e) { lock = null; }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { load(); render(); wake(); }
+  });
+  // iOS only grants the lock after a tap, so ask again on any touch.
+  document.addEventListener('pointerdown', wake, { passive: true });
+  window.addEventListener('pageshow', () => { load(); render(); wake(); });
+  window.addEventListener('storage', () => { load(); render(); });
+
+  load();
+  render();
+  wake();
+  setInterval(render, 200);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();
+</script>
+</body>
+</html>
