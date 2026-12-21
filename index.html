@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Sun Chase</title>
-<meta name="theme-color" content="#124166">
+<meta name="theme-color" content="#2F9CC5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,138 +20,210 @@
 
 :root {
   --yellow: #FFD60A;
-  --blue: #13466E;   /* outlines, borders */
-  --deep: #124166;   /* backgrounds, shadows */
-  --ink: #0B2A44;    /* text on yellow (dark blue, never white) */
+  --line: #13466E;    /* outlines, borders */
+  --shadow: #124166;  /* drop shadows */
+  --deep: #124166;    /* card backgrounds */
+  --sky: #2F9CC5;     /* page background, from the YouTube cover */
+  --ink: #0B2A44;     /* text on yellow (dark blue, never white) */
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; background: var(--deep); }
+html, body { margin: 0; height: 100%; background: var(--sky); }
 body {
-  font-family: 'Barlow', system-ui, sans-serif; font-weight: 700;
-  color: var(--yellow);
+  font-family: 'Barlow', system-ui, sans-serif; font-weight: 700; color: var(--yellow);
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   touch-action: manipulation; overscroll-behavior: none;
-  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-  display: flex; flex-direction: column; gap: 10px; min-height: 100%;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 12px; min-height: 100%;
 }
-.panel {
-  flex: 1 1 0; display: flex; flex-direction: column; gap: 8px;
-  background: var(--deep);
-  border: 5px solid var(--blue); border-radius: 22px;
-  box-shadow: inset 0 0 0 3px #0E3655, 0 6px 0 #0B2A44;
-  padding: 12px 14px 14px;
-  min-height: 0;
+
+/* Banner-style lettering: thick rounded outline + drop shadow */
+.pop {
+  text-shadow:
+    0.050em 0.000em 0 var(--line),
+    0.046em 0.019em 0 var(--line),
+    0.035em 0.035em 0 var(--line),
+    0.019em 0.046em 0 var(--line),
+    0.000em 0.050em 0 var(--line),
+    -0.019em 0.046em 0 var(--line),
+    -0.035em 0.035em 0 var(--line),
+    -0.046em 0.019em 0 var(--line),
+    -0.050em 0.000em 0 var(--line),
+    -0.046em -0.019em 0 var(--line),
+    -0.035em -0.035em 0 var(--line),
+    -0.019em -0.046em 0 var(--line),
+    -0.000em -0.050em 0 var(--line),
+    0.019em -0.046em 0 var(--line),
+    0.035em -0.035em 0 var(--line),
+    0.046em -0.019em 0 var(--line),
+    0.050em 0.018em 0 var(--shadow),
+    0.046em 0.037em 0 var(--shadow),
+    0.035em 0.053em 0 var(--shadow),
+    0.019em 0.064em 0 var(--shadow),
+    0.000em 0.068em 0 var(--shadow),
+    -0.019em 0.064em 0 var(--shadow),
+    -0.035em 0.053em 0 var(--shadow),
+    -0.046em 0.037em 0 var(--shadow),
+    -0.050em 0.018em 0 var(--shadow),
+    0.050em 0.035em 0 var(--shadow),
+    0.046em 0.054em 0 var(--shadow),
+    0.035em 0.070em 0 var(--shadow),
+    0.019em 0.081em 0 var(--shadow),
+    0.000em 0.085em 0 var(--shadow),
+    -0.019em 0.081em 0 var(--shadow),
+    -0.035em 0.070em 0 var(--shadow),
+    -0.046em 0.054em 0 var(--shadow),
+    -0.050em 0.035em 0 var(--shadow),
+    0.050em 0.053em 0 var(--shadow),
+    0.046em 0.072em 0 var(--shadow),
+    0.035em 0.088em 0 var(--shadow),
+    0.019em 0.099em 0 var(--shadow),
+    0.000em 0.103em 0 var(--shadow),
+    -0.019em 0.099em 0 var(--shadow),
+    -0.035em 0.088em 0 var(--shadow),
+    -0.046em 0.072em 0 var(--shadow),
+    -0.050em 0.053em 0 var(--shadow),
+    0.050em 0.070em 0 var(--shadow),
+    0.046em 0.089em 0 var(--shadow),
+    0.035em 0.105em 0 var(--shadow),
+    0.019em 0.116em 0 var(--shadow),
+    0.000em 0.120em 0 var(--shadow),
+    -0.019em 0.116em 0 var(--shadow),
+    -0.035em 0.105em 0 var(--shadow),
+    -0.046em 0.089em 0 var(--shadow),
+    -0.050em 0.070em 0 var(--shadow);
+}
+
+.sun { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 4px 0; min-height: 0; }
+.card {
+  background: var(--deep); border: 6px solid var(--line); border-radius: 24px;
+  box-shadow: 0 6px 0 var(--ink);
+  padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px;
 }
 h2 {
-  margin: 0; font-weight: 900; font-size: clamp(22px, 6.5vw, 34px);
-  letter-spacing: .06em; text-transform: uppercase; line-height: 1;
-  display: flex; justify-content: space-between; align-items: center;
+  margin: 0; display: flex; justify-content: space-between; align-items: center;
+  font-weight: 900; font-size: clamp(24px, 8vw, 34px); text-transform: uppercase; letter-spacing: .04em; line-height: 1;
 }
+.ttl { display: flex; align-items: center; gap: 10px; }
+.ico { width: 1.4em; height: 1.4em; overflow: visible; flex: none; }
+.ico .o { stroke: var(--line); stroke-width: 9; fill: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+.ico .f { stroke: var(--yellow); stroke-width: 3.5; fill: var(--yellow); stroke-linecap: round; stroke-linejoin: round; }
 .tag {
-  font-weight: 900; font-size: .55em; letter-spacing: .1em;
-  padding: 4px 10px; border-radius: 999px; border: 3px solid var(--yellow);
+  font-weight: 900; font-size: 15px; letter-spacing: .1em; padding: 5px 12px; border-radius: 999px;
+  border: 4px solid var(--line); background: var(--deep); color: var(--yellow);
 }
 .tag.on { background: var(--yellow); color: var(--ink); }
 
-/* Game-show scoreboard digits */
-.digits {
-  font-weight: 900; line-height: .95; text-align: center;
-  font-variant-numeric: tabular-nums; letter-spacing: .01em;
-  color: var(--yellow);
-  -webkit-text-stroke: 3px var(--blue); paint-order: stroke fill;
-  text-shadow: 0 4px 0 var(--blue), 0 7px 0 #0B2A44;
-  white-space: nowrap;
-}
-.sun-digits { font-size: clamp(64px, 22vw, 150px); margin: auto 0; }
-.money { font-size: clamp(60px, 19vw, 140px); }
-.sub {
-  text-align: center; font-weight: 700; font-size: clamp(18px, 5.2vw, 28px);
-  letter-spacing: .03em; text-transform: uppercase;
-}
-.sub b { font-weight: 900; }
-.small { font-size: clamp(14px, 4vw, 20px); opacity: .9; }
+.digits { font-weight: 900; text-align: center; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sunnum { font-size: clamp(64px, 25vw, 130px); margin: auto 0; }
+.money { font-size: clamp(48px, 17vw, 100px); }
+
+.tiles { display: flex; gap: 10px; margin: 0 18px; }
+.tile { flex: 1; background: var(--sky); border: 3px solid var(--line); border-radius: 12px; padding: 4px 6px 6px; text-align: center; }
+.lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); font-weight: 900; }
+.val { font-weight: 900; font-size: clamp(22px, 7vw, 30px); line-height: 1.05; font-variant-numeric: tabular-nums; }
 
 button {
   font-family: inherit; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
-  border-radius: 18px; cursor: pointer; touch-action: manipulation;
-  transition: transform .06s;
+  border-radius: 18px; cursor: pointer; touch-action: manipulation; transition: transform .06s;
 }
 button:active { transform: translateY(3px); }
 .big {
-  width: 100%; min-height: 96px; font-size: clamp(26px, 8vw, 40px);
-  background: var(--blue); color: var(--yellow);
-  border: 5px solid var(--yellow);
-  box-shadow: 0 6px 0 #0B2A44;
+  width: 100%; min-height: 92px; min-width: 0; font-size: clamp(24px, 8vw, 34px); white-space: nowrap;
+  background: var(--deep); color: var(--yellow); border: 5px solid var(--yellow); box-shadow: 0 6px 0 var(--ink);
 }
-.big.on { background: var(--yellow); color: var(--ink); border-color: var(--blue); }
+.big.on { background: var(--yellow); color: var(--ink); border-color: var(--line); }
 .big:disabled { background: var(--deep); border: 5px dashed var(--yellow); color: var(--yellow); box-shadow: none; }
 .row { display: flex; gap: 10px; }
-.row .big { flex: 1; }
+.row .big { flex: 1; padding: 0 6px; font-size: clamp(22px, 7vw, 30px); }
 .add {
-  flex: 0 0 34%; min-height: 96px; font-size: clamp(26px, 7.5vw, 38px);
-  background: var(--deep); color: var(--yellow);
-  border: 5px solid var(--yellow); box-shadow: 0 6px 0 #0B2A44;
+  flex: 0 0 30%; min-height: 92px; padding: 0; font-size: clamp(20px, 6.6vw, 28px); white-space: nowrap;
+  background: var(--deep); color: var(--yellow); border: 5px solid var(--yellow); box-shadow: 0 6px 0 var(--ink);
 }
+.add.long { font-size: clamp(16px, 5vw, 22px); }
 
 .empty {
   display: none; text-align: center; font-weight: 900; text-transform: uppercase;
-  font-size: clamp(22px, 6.5vw, 32px); letter-spacing: .06em;
-  background: var(--yellow); color: var(--ink); border-radius: 12px; padding: 8px;
-  border: 4px solid var(--blue);
+  font-size: clamp(20px, 6.5vw, 28px); letter-spacing: .06em;
+  background: var(--yellow); color: var(--ink); border-radius: 12px; padding: 8px; border: 4px solid var(--line);
 }
 .broke .empty { display: block; }
 
 .bar { display: flex; gap: 10px; }
 .bar button {
-  flex: 1; min-height: 72px; font-size: clamp(20px, 6vw, 28px);
-  background: var(--deep); color: var(--yellow);
-  border: 4px solid var(--blue); box-shadow: 0 5px 0 #0B2A44;
+  flex: 1; min-height: 68px; font-size: clamp(20px, 6.5vw, 26px);
+  background: var(--deep); color: var(--yellow); border: 4px solid var(--line); box-shadow: 0 5px 0 var(--ink);
 }
 .bar button:disabled { color: #8A7A2A; }
+.bar .gear { flex: 0 0 68px; padding: 0; display: grid; place-items: center; }
+.bar .gear svg { width: 34px; height: 34px; }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom));
   transform: translateX(-50%); background: var(--yellow); color: var(--ink);
   font-weight: 900; text-transform: uppercase; font-size: 20px; letter-spacing: .04em;
-  padding: 10px 18px; border-radius: 12px; border: 4px solid var(--blue);
+  padding: 10px 18px; border-radius: 12px; border: 4px solid var(--line);
   opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap;
 }
 .toast.show { opacity: 1; }
 
-.modal {
-  position: fixed; inset: 0; background: rgba(11, 42, 68, .92);
-  display: none; align-items: center; justify-content: center; padding: 20px;
-}
+.modal { position: fixed; inset: 0; background: rgba(11, 42, 68, .9); display: none; align-items: center; justify-content: center; padding: 20px; }
 .modal.show { display: flex; }
 .modal .box {
-  width: 100%; max-width: 440px; background: var(--deep);
-  border: 6px solid var(--yellow); border-radius: 24px; padding: 22px;
-  display: flex; flex-direction: column; gap: 14px; text-align: center;
+  width: 100%; max-width: 440px; background: var(--deep); border: 6px solid var(--yellow); border-radius: 24px;
+  padding: 22px; display: flex; flex-direction: column; gap: 14px; text-align: center;
 }
-.modal h3 { margin: 0; font-weight: 900; font-size: 40px; text-transform: uppercase; }
-.modal p { margin: 0; font-size: 20px; }
-.modal .yes { background: var(--yellow); color: var(--ink); border: 5px solid var(--blue); }
+.modal h3 { margin: 0; font-weight: 900; font-size: 38px; text-transform: uppercase; }
+.modal p { margin: 0; font-size: 19px; }
+.modal .yes { background: var(--yellow); color: var(--ink); border: 5px solid var(--line); }
+.field { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.field label { font-weight: 900; font-size: 20px; text-transform: uppercase; letter-spacing: .05em; }
+.money-in { display: flex; align-items: center; background: var(--sky); border: 4px solid var(--line); border-radius: 14px; padding: 0 14px; }
+.money-in span { font-weight: 900; font-size: 34px; color: var(--ink); }
+.money-in input {
+  flex: 1; min-width: 0; border: 0; background: transparent; outline: none;
+  font-family: inherit; font-weight: 900; font-size: 34px; color: var(--ink); padding: 10px 6px; -webkit-user-select: text; user-select: text;
+}
+.hint { font-size: 17px; }
+.err { font-size: 17px; background: var(--yellow); color: var(--ink); border-radius: 10px; padding: 6px; display: none; }
+.err.show { display: block; }
 
 @media (min-aspect-ratio: 1/1) {
   body { flex-direction: row; flex-wrap: wrap; }
-  .panel { flex: 1 1 45%; }
+  .sun, .card { flex: 1 1 45%; }
   .bar { flex: 1 1 100%; }
 }
 </style>
 </head>
 <body>
 
-<section class="panel" id="sunPanel">
-  <h2>Sun Time <span class="tag" id="sunTag">OFF</span></h2>
-  <div class="digits sun-digits" id="sunTime">0:00:00</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="sunG">
+      <circle cx="32" cy="32" r="13"/>
+      <path d="M32 4v9M32 51v9M4 32h9M51 32h9M12.2 12.2l6.4 6.4M45.4 45.4l6.4 6.4M12.2 51.8l6.4-6.4M45.4 18.6l6.4-6.4" fill="none"/>
+    </g>
+    <g id="heliG">
+      <path d="M8 14h46M31 14v8" fill="none"/>
+      <ellipse cx="27" cy="33" rx="15" ry="11"/>
+      <path d="M40 30h18M58 24v12" fill="none"/>
+      <path d="M17 44l-3 8M37 44l3 8M8 52h38" fill="none"/>
+    </g>
+  </defs>
+</svg>
+
+<section class="sun">
+  <h2><span class="ttl"><svg class="ico" viewBox="0 0 64 64"><use href="#sunG" class="o"/><use href="#sunG" class="f"/></svg><span class="pop">Sun Time</span></span><span class="tag" id="sunTag">OFF</span></h2>
+  <div class="digits pop sunnum" id="sunTime">0:00:00</div>
   <button class="big" id="sunBtn">Sun visible</button>
 </section>
 
-<section class="panel" id="budgetPanel">
-  <h2>Budget <span class="tag" id="heliTag">GROUNDED</span></h2>
-  <div class="digits money" id="money">$1,000</div>
-  <div class="sub"><b id="minsLeft">60</b> min of flying left</div>
-  <div class="sub small">Flown <span id="flown">0:00:00</span> &middot; $1,000/hr</div>
+<section class="card" id="budgetPanel">
+  <h2><span class="ttl"><svg class="ico" viewBox="0 0 64 64"><use href="#heliG" class="o"/><use href="#heliG" class="f"/></svg><span class="pop">Budget</span></span><span class="tag" id="heliTag">GROUNDED</span></h2>
+  <div class="digits pop money" id="money">$1,000.00</div>
+  <div class="tiles">
+    <div class="tile"><div class="lbl">Time left</div><div class="val pop" id="timeLeft">1:00:00</div></div>
+    <div class="tile"><div class="lbl">Flown</div><div class="val pop" id="flown">0:00:00</div></div>
+  </div>
   <div class="empty">$0 &mdash; Budget empty</div>
   <div class="row">
     <button class="big" id="heliBtn">Start flying</button>
@@ -162,16 +234,37 @@ button:active { transform: translateY(3px); }
 <div class="bar">
   <button id="undoBtn">Undo</button>
   <button id="resetBtn">Reset</button>
+  <button class="gear" id="setBtn" aria-label="Settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modal" id="resetModal" role="dialog" aria-modal="true">
   <div class="box">
     <h3>Are you sure?</h3>
-    <p>This clears sun time and puts the budget back to $1,000.</p>
+    <p>This clears sun time and flight time and puts the budget back to $1,000. Your settings stay.</p>
     <button class="big yes" id="yesReset">Yes, reset</button>
     <button class="big" id="noReset">Cancel</button>
+  </div>
+</div>
+
+<div class="modal" id="setModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h3>Settings</h3>
+    <div class="field">
+      <label for="rateIn">Flight cost per hour</label>
+      <div class="money-in"><span>$</span><input id="rateIn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
+      <div class="hint" id="rateHint"></div>
+    </div>
+    <div class="field">
+      <label for="topIn">Top-up amount</label>
+      <div class="money-in"><span>$</span><input id="topIn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
+    </div>
+    <div class="err" id="setErr">Enter whole dollar amounts above $0.</div>
+    <button class="big yes" id="saveSet">Save</button>
+    <button class="big" id="cancelSet">Cancel</button>
   </div>
 </div>
 
@@ -179,13 +272,15 @@ button:active { transform: translateY(3px); }
 (() => {
   const KEY = 'sunchase.v1';
   const START_BUDGET = 1000;      // dollars
-  const RATE = 1000 / 3600000;    // dollars per millisecond ($1,000 / hour)
   const MAX_UNDO = 50;
+  const HOUR = 3600000;
 
-  const fresh = () => ({
+  const defaults = () => ({ rate: 1000, topup: 250 });
+  const fresh = settings => ({
     sun:  { on: false, since: 0, acc: 0 },   // acc = ms banked from finished "on" stretches
     heli: { on: false, since: 0, acc: 0 },
-    added: 0,                                // dollars added with +$250
+    added: 0,                                // dollars added by top-ups
+    settings: settings || defaults(),        // price per hour + top-up size; survive Reset
   });
 
   let state, history;
@@ -195,17 +290,19 @@ button:active { transform: translateY(3px); }
       state = raw && raw.state ? raw.state : fresh();
       history = raw && Array.isArray(raw.history) ? raw.history : [];
     } catch (e) { state = fresh(); history = []; }
+    if (!state.settings) state.settings = defaults();   // data saved by the first version
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify({ state, history })); } catch (e) {}
   }
 
+  // The app stores flight TIME, not money, so the price applies to all flight time.
   const elapsed = (t, now) => t.acc + (t.on ? Math.max(0, now - t.since) : 0);
+  const perMs = () => state.settings.rate / HOUR;
   const totalBudget = () => START_BUDGET + state.added;
-  const maxFlightMs = () => totalBudget() / RATE;
-  const remaining = now => Math.max(0, totalBudget() - elapsed(state.heli, now) * RATE);
+  const maxFlightMs = () => totalBudget() / perMs();
+  const remaining = now => Math.max(0, totalBudget() - elapsed(state.heli, now) * perMs());
 
-  // Record a tap: snapshot the state before it, so Undo can put it back.
   function commit(label, change) {
     history.push({ label, state: JSON.parse(JSON.stringify(state)) });
     if (history.length > MAX_UNDO) history.shift();
@@ -219,52 +316,58 @@ button:active { transform: translateY(3px); }
     else { t.on = true; t.since = now; }
   }
 
-  // When money runs out, stop the helicopter timer exactly at $0.
+  // Money ran out while flying: stop at the moment it hit $0.
   function checkBroke(now) {
-    if (state.heli.on && remaining(now) <= 0) {
-      state.heli.on = false;
-      state.heli.acc = maxFlightMs();
+    const h = state.heli;
+    if (h.on && remaining(now) <= 0) {
+      h.acc = Math.max(h.acc, Math.min(elapsed(h, now), maxFlightMs()));
+      h.on = false;
       save();
     }
   }
 
   const $ = id => document.getElementById(id);
+  const set = (id, text) => { const el = $(id); if (el.textContent !== text) el.textContent = text; };
   const pad = n => String(n).padStart(2, '0');
   function hms(ms) {
     const s = Math.floor(ms / 1000);
     return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
   }
+  const whole = d => '$' + Math.round(d).toLocaleString('en-US');
   function dollars(d) {
     const cents = Math.floor(d * 100 + 1e-6);
-    const whole = Math.floor(cents / 100);
-    return '$' + whole.toLocaleString('en-US') + '.' + pad(cents % 100);
+    return '$' + Math.floor(cents / 100).toLocaleString('en-US') + '.' + pad(cents % 100);
   }
 
   function render() {
     const now = Date.now();
     checkBroke(now);
-    const sunMs = elapsed(state.sun, now);
     const left = remaining(now);
     const broke = left <= 0;
+    const s = state.settings;
 
-    $('sunTime').textContent = hms(sunMs);
+    set('sunTime', hms(elapsed(state.sun, now)));
     $('sunBtn').classList.toggle('on', state.sun.on);
-    $('sunBtn').textContent = state.sun.on ? 'In sun \u2014 tap to stop' : 'Sun visible';
-    $('sunTag').textContent = state.sun.on ? 'ON' : 'OFF';
+    set('sunBtn', state.sun.on ? 'Sun gone' : 'Sun visible');
+    set('sunTag', state.sun.on ? 'ON' : 'OFF');
     $('sunTag').classList.toggle('on', state.sun.on);
 
-    $('money').textContent = dollars(left);
-    $('minsLeft').textContent = Math.floor(left / 1000 * 60);
-    $('flown').textContent = hms(elapsed(state.heli, now));
+    set('money', dollars(left));
+    set('timeLeft', hms(left / perMs()));
+    set('flown', hms(elapsed(state.heli, now)));
     $('heliBtn').classList.toggle('on', state.heli.on);
-    $('heliBtn').textContent = broke ? 'Out of money' : state.heli.on ? 'Flying \u2014 tap to land' : 'Start flying';
+    set('heliBtn', broke ? 'Out of money' : state.heli.on ? 'Stop flying' : 'Start flying');
     $('heliBtn').disabled = broke && !state.heli.on;
-    $('heliTag').textContent = state.heli.on ? 'FLYING' : 'GROUNDED';
+    set('heliTag', state.heli.on ? 'FLYING' : 'GROUNDED');
     $('heliTag').classList.toggle('on', state.heli.on);
     $('budgetPanel').classList.toggle('broke', broke);
 
+    const addLabel = '+' + whole(s.topup);
+    set('addBtn', addLabel);
+    $('addBtn').classList.toggle('long', addLabel.length > 5);
+
     $('undoBtn').disabled = history.length === 0;
-    $('undoBtn').textContent = history.length ? 'Undo ' + history[history.length - 1].label : 'Undo';
+    set('undoBtn', history.length ? 'Undo ' + history[history.length - 1].label : 'Undo');
   }
 
   let toastTimer;
@@ -285,26 +388,53 @@ button:active { transform: translateY(3px); }
   });
   $('addBtn').addEventListener('click', () => {
     const now = Date.now();
-    commit('+$250', () => {
-      // If we had run dry, the banked flight time already equals the old max; adding money just raises the max.
-      checkBroke(now);
-      state.added += 250;
-    });
-    toast('+$250 added');
+    const amt = state.settings.topup;
+    commit('top-up', () => { checkBroke(now); state.added += amt; });
+    toast('+' + whole(amt) + ' added');
   });
   $('undoBtn').addEventListener('click', () => {
     const last = history.pop();
     if (!last) return;
     state = last.state;
+    if (!state.settings) state.settings = defaults();
     save(); render();
     toast('Undid ' + last.label);
   });
-  $('resetBtn').addEventListener('click', () => $('modal').classList.add('show'));
-  $('noReset').addEventListener('click', () => $('modal').classList.remove('show'));
+
+  // Reset (keeps settings)
+  $('resetBtn').addEventListener('click', () => $('resetModal').classList.add('show'));
+  $('noReset').addEventListener('click', () => $('resetModal').classList.remove('show'));
   $('yesReset').addEventListener('click', () => {
-    $('modal').classList.remove('show');
-    commit('reset', () => { state = fresh(); });
+    $('resetModal').classList.remove('show');
+    commit('reset', () => { state = fresh(state.settings); });
     toast('Reset \u2014 Undo brings it back');
+  });
+
+  // Settings
+  const num = v => { const n = Number(String(v).replace(/[^0-9]/g, '')); return n > 0 ? n : 0; };
+  function rateHint() {
+    const r = num($('rateIn').value);
+    $('rateHint').textContent = r ? `$1,000 buys ${hms(1000 / r * HOUR)} of flying` : '';
+  }
+  $('rateIn').addEventListener('input', rateHint);
+  $('setBtn').addEventListener('click', () => {
+    $('rateIn').value = state.settings.rate;
+    $('topIn').value = state.settings.topup;
+    $('setErr').classList.remove('show');
+    rateHint();
+    $('setModal').classList.add('show');
+  });
+  $('cancelSet').addEventListener('click', () => $('setModal').classList.remove('show'));
+  $('saveSet').addEventListener('click', () => {
+    const rate = num($('rateIn').value), topup = num($('topIn').value);
+    if (!rate || !topup) { $('setErr').classList.add('show'); return; }
+    document.activeElement && document.activeElement.blur();
+    $('setModal').classList.remove('show');
+    if (rate === state.settings.rate && topup === state.settings.topup) return;
+    const now = Date.now();
+    // Bank any flying that hit $0 at the old price before the price changes.
+    commit('settings', () => { checkBroke(now); state.settings = { rate, topup }; });
+    toast('Settings saved');
   });
 
   // Keep the screen awake where the phone allows it.
@@ -320,7 +450,6 @@ button:active { transform: translateY(3px); }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') { load(); render(); wake(); }
   });
-  // iOS only grants the lock after a tap, so ask again on any touch.
   document.addEventListener('pointerdown', wake, { passive: true });
   window.addEventListener('pageshow', () => { load(); render(); wake(); });
   window.addEventListener('storage', () => { load(); render(); });
