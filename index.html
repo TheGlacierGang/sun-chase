@@ -27,7 +27,7 @@
   --ink: #0B2A44;     /* text on yellow (dark blue, never white) */
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; background: var(--sky); }
+html, body { margin: 0; background: var(--sky); }
 body {
   font-family: 'Barlow', system-ui, sans-serif; font-weight: 700; color: var(--yellow);
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
@@ -35,8 +35,11 @@ body {
   /* iPhone safe areas (status bar / Dynamic Island on top, home bar on bottom) plus equal breathing room */
   --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
   --edge: 18px;
-  padding: calc(var(--sat) + var(--edge)) max(12px, env(safe-area-inset-right)) calc(var(--sab) + var(--edge)) max(12px, env(safe-area-inset-left));
-  display: flex; flex-direction: column; gap: 12px; min-height: 100%;
+  padding: calc(var(--sat) + var(--edge)) max(12px, env(safe-area-inset-right)) calc(var(--sab) + 6px) max(12px, env(safe-area-inset-left));
+  /* Pin the page to the whole screen. In iPhone home-screen apps, height:100% comes out
+     shorter than the screen, which squeezed the layout and left a gap at the bottom. */
+  position: fixed; inset: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
 }
 
 /* Banner-style lettering: thick rounded outline + drop shadow */
@@ -96,7 +99,7 @@ body {
     -0.050em 0.070em 0 var(--shadow);
 }
 
-.sun { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 4px 0; min-height: 0; }
+.sun { flex: 1 0 auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 4px 0; }
 .card {
   background: var(--deep); border: 6px solid var(--line); border-radius: 24px;
   box-shadow: 0 6px 0 var(--ink);
