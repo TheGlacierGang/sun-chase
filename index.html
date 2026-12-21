@@ -193,6 +193,17 @@ button:active { transform: translateY(3px); }
 .err { font-size: 17px; background: var(--yellow); color: var(--ink); border-radius: 10px; padding: 6px; display: none; }
 .err.show { display: block; }
 
+/* Shrink to fit shorter screens (Safari's toolbars, smaller iPhones).
+   On a full-height home-screen app these resolve to the same sizes as above.
+   Buttons never go below 64pt so they stay glove-friendly. */
+body { gap: clamp(8px, 1.4dvh, 12px); }
+.sun { gap: clamp(6px, 1.2dvh, 10px); }
+.card { gap: clamp(8px, 1.4dvh, 12px); padding-top: clamp(10px, 1.6dvh, 14px); padding-bottom: clamp(12px, 1.8dvh, 16px); }
+.sunnum { font-size: clamp(48px, min(25vw, 12dvh), 130px); }
+.money { font-size: clamp(44px, min(17vw, 9dvh), 100px); }
+.big, .add { min-height: clamp(64px, 10.5dvh, 92px); }
+.bar button { min-height: clamp(52px, 7.8dvh, 68px); }
+
 @media (min-aspect-ratio: 1/1) {
   body { flex-direction: row; flex-wrap: wrap; }
   .sun, .card { flex: 1 1 45%; }

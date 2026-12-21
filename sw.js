@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION whenever any file changes so phones pick up the update.
-const VERSION = 'sunchase-v3';
+const VERSION = 'sunchase-v4';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './fonts/barlow-700.woff2', './fonts/barlow-900.woff2',
